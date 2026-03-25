@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Chessgames to Lichess",
+  "version": "1.0",
+  "description": "Click the extension icon to import the current game from chessgames.com to the Lichess analysis board.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "Analyze on Lichess",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://lichess.org/paste*"],
+      "js": ["lichess_paste.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
